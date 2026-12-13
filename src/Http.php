@@ -7,6 +7,13 @@ function h(string $s): string
     return htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
 }
 
+/** assets/ のファイルの URL。更新時刻を付けて、書き換えたらブラウザが古いものを使わないようにする */
+function asset(string $path): string
+{
+    $mtime = filemtime(__DIR__ . '/../public/assets/' . $path);
+    return 'assets/' . $path . ($mtime === false ? '' : '?v=' . $mtime);
+}
+
 final class Http
 {
     public static function redirect303(string $url): never

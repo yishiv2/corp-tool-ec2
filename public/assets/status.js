@@ -3,7 +3,7 @@
 const INTERVAL_MS = 5000;
 const MAX_WAIT_MS = 20 * 60 * 1000;
 const MAX_ERRORS = 3;
-const LABELS = { queued: '待ち', processing: '処理中', completed: '完了', failed: '失敗' };
+const LABELS = { queued: '準備しています', processing: '処理しています', completed: '完了しました', failed: '失敗しました' };
 
 const jobId = document.currentScript.dataset.job;
 const el = (id) => document.getElementById(id);
@@ -11,14 +11,18 @@ const el = (id) => document.getElementById(id);
 // 値は textContent で書く（innerHTML は使わない）
 function render(s) {
   el('state').textContent = LABELS[s.status] || s.status;
-  el('elapsed').textContent = String(s.elapsed_sec);
+  el('progress').dataset.state = s.status;
   el('original-name').textContent = s.original_name;
 }
 
+// 確認をやめるとき。くるくるを止め、理由を出す
 function show(message, opts = {}) {
-  const m = el('message');
-  m.textContent = message;
-  m.className = 'error';
+  const p = el('progress');
+  if (p.dataset.state !== 'failed') {
+    p.dataset.state = 'stopped';
+    el('state').textContent = '確認を止めました';
+  }
+  el('message').textContent = message;
   if (opts.linkToUpload) el('to-upload').hidden = false;
 }
 

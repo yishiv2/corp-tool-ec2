@@ -1,10 +1,13 @@
 <?php $title = 'ダウンロード'; require __DIR__ . '/_head.php'; ?>
-<table>
-<tr><th>ファイル</th><td><?= h((string)($status['original_name'] ?? '')) ?></td></tr>
+<div class="card">
+  <dl class="facts">
+    <dt>ファイル</dt><dd><?= h((string)($status['original_name'] ?? '')) ?></dd>
+    <dt>状態</dt><dd><span class="state" data-state="completed">完了</span></dd>
 <?php foreach ((array)($status['summary'] ?? []) as $k => $v) : ?>
-<tr><th><?= h((string)$k) ?></th><td><?= h(is_scalar($v) ? (string)$v : json_encode($v, JSON_UNESCAPED_UNICODE)) ?></td></tr>
+    <dt><?= h((string)$k) ?></dt><dd><?= h(is_scalar($v) ? (string)$v : (string)json_encode($v, JSON_UNESCAPED_UNICODE)) ?></dd>
 <?php endforeach; ?>
-</table>
-<p><a class="button" href="file.php?job=<?= h(rawurlencode($jobId)) ?>">結果の CSV をダウンロード</a></p>
-<p><a href="./">次のファイルを処理する</a></p>
+  </dl>
+  <a class="btn btn-block" href="file.php?job=<?= h(rawurlencode($jobId)) ?>">結果の CSV をダウンロード</a>
+  <p class="links"><a href="./">次のファイルを処理する</a></p>
+</div>
 <?php require __DIR__ . '/_foot.php'; ?>
