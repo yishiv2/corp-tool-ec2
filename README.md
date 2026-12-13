@@ -3,6 +3,22 @@
 CSV をアップロード → 裏で処理 → ステータス画面（5 秒ごと）→ ダウンロード。素の PHP（composer・フレームワークなし）。
 `amazonlinux:2023.12.20261209.0` のコンテナに httpd・php-fpm・PHP CLI を入れて動かす。処理の中身は今は `SleepProcessor`（`sleep_sec` 秒待って入力をそのまま写す）だけ。
 
+## 別の PC で動かす
+
+入れておくもの：Git と Docker（Docker Desktop か Rancher Desktop。Rancher Desktop は設定の Container Engine を **dockerd (moby)** にする）。PHP・Apache は PC に入れなくてよい（コンテナに入っている）。
+
+```
+git clone https://github.com/yishiv2/corp-tool-ec2.git
+cd corp-tool-ec2
+docker compose up --build -d
+```
+
+最初はイメージを作るので数分かかる。できたら http://localhost:8081 を開き、`local` / `local` で入る。試すファイルは `samples/` にある。止めるときは `docker compose down`。
+
+- **8081 番がほかで使われている：** `docker-compose.yml` の `8081:80` を `8082:80` などに変え、`docker/config.local.php` の `public_origin` も `http://localhost:8082` に合わせる（合わないとアップロードが Origin の確認ではじかれる）。
+- **改行：** `.gitattributes` で LF に固定してあるので、Windows でそのまま clone して動く。
+- **コードを書き換えたとき：** `public/`・`src/`・`bin/` は保存すればすぐ反映される。`deploy/`・`docker/Dockerfile`・`docker/entrypoint.sh` を変えたら `docker compose up --build -d` で作り直す。
+
 ## 起動・停止
 
 ```
