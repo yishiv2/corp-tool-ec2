@@ -1,0 +1,7 @@
+[Unit]
+Description=corp-tool: delete job folders older than 1 day
+
+[Service]
+Type=oneshot
+User=apache
+ExecStart=/usr/bin/find /var/app/jobs -mindepth 1 -maxdepth 1 -type d -mmin +1440 -exec rm -rf {} +

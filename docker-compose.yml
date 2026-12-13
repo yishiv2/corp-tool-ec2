@@ -1,0 +1,9 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    ports:
+      - "8081:80"
+    volumes:
+      - ./docker/config.local.php:/etc/corp-tool/config.php:ro

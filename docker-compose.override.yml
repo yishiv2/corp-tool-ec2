@@ -1,0 +1,7 @@
+# 開発中だけ：書き直すとすぐ反映される（docker compose up で自動で読まれる）
+services:
+  app:
+    volumes:
+      - ./public:/var/www/corp-tool/public:ro
+      - ./src:/var/www/corp-tool/src:ro
+      - ./bin:/var/www/corp-tool/bin:ro
