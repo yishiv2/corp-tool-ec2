@@ -8,6 +8,9 @@ RUN dnf install -y \
       php8.4-cli-8.4.28-1.amzn2023.0.1 \
     && dnf clean all
 
+# ローカルの確認用だけ（本番には入れない）：pkill・ps
+RUN dnf install -y procps-ng-3.3.17-1.amzn2023.0.2 && dnf clean all
+
 COPY deploy/corp-tool.conf /etc/httpd/conf.d/corp-tool.conf
 COPY deploy/90-corp-tool.ini /etc/php.d/90-corp-tool.ini
 

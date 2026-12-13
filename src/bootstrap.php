@@ -5,5 +5,16 @@ declare(strict_types=1);
 define('APP_ROOT', dirname(__DIR__));
 
 require_once APP_ROOT . '/src/Config.php';
+require_once APP_ROOT . '/src/Log.php';
+require_once APP_ROOT . '/src/Http.php';
+require_once APP_ROOT . '/src/Job.php';
+require_once APP_ROOT . '/src/JobStore.php';
+require_once APP_ROOT . '/src/Upload.php';
+require_once APP_ROOT . '/src/Processor/Processor.php';
+require_once APP_ROOT . '/src/Processor/SleepProcessor.php';
+require_once APP_ROOT . '/src/Worker.php';
+
+// 作るファイルは 0640、フォルダは 0750 にする（FPM もワーカーも同じ）
+umask(0027);
 
 $CONFIG = Config::load();
