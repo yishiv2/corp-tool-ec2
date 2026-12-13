@@ -12,6 +12,9 @@ final class Worker
     /** 裏で起動する。`&` で裏に回したコマンドの終了コードは常に 0 なので、成否は判定しない */
     public static function start(Config $config, string $jobId): void
     {
+        if ($config->workerLaunch === 'none') {
+            return;   // 画面だけ確かめるとき。ジョブは dev/router.php が進める
+        }
         $log = self::logPath($config);
         $cmd = sprintf(
             'setsid %s -d log_errors=1 -d error_log=%s %s %s >> %s 2>&1 < /dev/null &',

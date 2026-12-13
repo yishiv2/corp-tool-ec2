@@ -19,6 +19,8 @@ final class Config
         public readonly string $phpCli,
         public readonly string $jobsRoot,
         public readonly string $logDir,
+        /** setsid＝裏でワーカーを起動する（本番）。none＝起動しない（dev/router.php で画面だけ確かめるとき） */
+        public readonly string $workerLaunch = 'setsid',
     ) {
     }
 
@@ -50,6 +52,12 @@ final class Config
             throw new RuntimeException("設定 processor を知らない: $processor");
         }
 
+        // 省略できる。書かなければ本番の動き（setsid）
+        $workerLaunch = $raw['worker_launch'] ?? 'setsid';
+        if (!in_array($workerLaunch, ['setsid', 'none'], true)) {
+            throw new RuntimeException('設定 worker_launch は setsid か none にしてください');
+        }
+
         return new self(
             $processor,
             $nonNegInt('sleep_sec'),
@@ -58,6 +66,7 @@ final class Config
             $str('php_cli'),
             rtrim($str('jobs_root'), '/'),
             rtrim($str('log_dir'), '/'),
+            $workerLaunch,
         );
     }
 }
